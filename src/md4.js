@@ -86,8 +86,8 @@ function md4(buf) {
         C = lrot(C + h(D, A, B) + X[6] + 0x6ed9eba1, 11);
         B = lrot(B + h(C, D, A) + X[14] + 0x6ed9eba1, 15);
         A = lrot(A + h(B, C, D) + X[1] + 0x6ed9eba1, 3);
-        D = lrot(D + h(A, B, C) + X[5] + 0x6ed9eba1, 11);
-        C = lrot(C + h(D, A, B) + X[9] + 0x6ed9eba1, 9);
+        D = lrot(D + h(A, B, C) + X[9] + 0x6ed9eba1, 9);
+        C = lrot(C + h(D, A, B) + X[5] + 0x6ed9eba1, 11);
         B = lrot(B + h(C, D, A) + X[13] + 0x6ed9eba1, 15);
         A = lrot(A + h(B, C, D) + X[3] + 0x6ed9eba1, 3);
         D = lrot(D + h(A, B, C) + X[11] + 0x6ed9eba1, 9);

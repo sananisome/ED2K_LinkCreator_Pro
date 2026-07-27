@@ -457,6 +457,7 @@ function setRunningUI(running) {
     dom.selectThreads.disabled = running;
     dom.chkUpper.disabled = running;
     dom.chkBuggy.disabled = running;
+    updateResultsDisplay();
 }
 
 function showToast(msg) {
