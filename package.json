@@ -1,11 +1,10 @@
 {
   "name": "ed2k-linkcreator-pro",
   "version": "2.0.0",
-  "description": "High-performance, beautiful Electron desktop app for ED2K link generation",
+  "description": "Electron desktop app for generating eMule-compatible ED2K links",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "build": "electron-builder",
     "test": "node --test"
   },
   "keywords": [
