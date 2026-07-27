@@ -20,7 +20,8 @@ function createWindow() {
         minWidth: 920,
         minHeight: 640,
         title: 'ED2K LinkCreator Pro',
-        backgroundColor: '#0f172a',
+        icon: path.join(__dirname, 'assets', 'app-icon.ico'),
+        backgroundColor: '#f1f5f9',
         show: false,
         webPreferences: {
             preload: path.join(__dirname, 'preload.js'),

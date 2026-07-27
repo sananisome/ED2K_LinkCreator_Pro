@@ -1,10 +1,11 @@
 {
   "name": "ed2k-linkcreator-pro",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Electron desktop app for generating eMule-compatible ED2K links",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
+    "build": "electron-builder",
     "test": "node --test"
   },
   "keywords": [
@@ -18,6 +19,42 @@
   "author": "Antigravity",
   "license": "MIT",
   "devDependencies": {
-    "electron": "^33.4.11"
+    "electron": "^33.4.11",
+    "electron-builder": "26.15.3"
+  },
+  "build": {
+    "appId": "io.github.sananisome.ed2k-linkcreator-pro",
+    "productName": "ED2K LinkCreator Pro",
+    "asar": true,
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "assets/app-icon.ico",
+      "package.json"
+    ],
+    "win": {
+      "icon": "assets/app-icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "ED2K-LinkCreator-Pro-Setup-${version}-windows-${arch}.${ext}"
+    },
+    "artifactName": "ED2K-LinkCreator-Pro-${version}-windows-${arch}.${ext}"
   }
 }
