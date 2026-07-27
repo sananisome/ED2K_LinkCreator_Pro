@@ -2,6 +2,15 @@
 
 一个用于生成 eMule / aMule 兼容 ED2K 链接的 Electron 桌面工具。
 
+## 下载
+
+Windows x64 用户可在 [Releases](https://github.com/sananisome/ED2K_LinkCreator_Pro/releases) 中选择：
+
+- `Setup.exe`：推荐，安装后启动最快
+- `.zip`：解压即用，不写入安装信息
+
+旧的单文件 portable 版每次启动都需要先解压 Electron 运行时，因此启动较慢，后续版本不再提供。
+
 ## 功能
 
 - 拖入文件或文件夹，递归收集目录中的普通文件
@@ -65,6 +74,9 @@ ed2k://|file|<文件名>|<字节数>|<32位MD4>|/
 │   ├── files.js     文件与目录收集
 │   ├── ed2k.js      ED2K 分块与链接生成
 │   └── md4.js       RFC 1320 MD4 实现
+├── assets/
+│   ├── app-icon.png 应用图标源文件
+│   └── app-icon.ico Windows 多尺寸图标
 └── test/
     └── app.test.js  文件收集、MD4 与 ED2K 测试
 ```
@@ -78,3 +90,11 @@ npm test
 ```
 
 测试使用 Node.js 内置测试运行器，无额外测试依赖。
+
+## 构建 Windows 发行包
+
+```bash
+npm run build
+```
+
+构建结果写入 `dist/`，包括 Windows x64 安装版和 ZIP 免安装版。
