@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ED2K LinkCreator Pro</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+  <div class="app-container">
+
+    <!-- Sidebar Dashboard -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo-icon">⚡</div>
+        <div class="brand-text">
+          <h1>ED2K LinkCreator</h1>
+          <span class="version-tag">Pro v2.0 • Electron Native</span>
+        </div>
+      </div>
+
+      <!-- Dropzone Card -->
+      <div class="dropzone" id="dropzone">
+        <div class="drop-icon">📥</div>
+        <div class="drop-title">拖拽文件或文件夹至此</div>
+        <div class="drop-hint">支持批量文件及递归目录收集</div>
+      </div>
+
+      <!-- 2x2 Metric Cards -->
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <span class="metric-label">文件总数</span>
+          <span class="metric-value" id="val-count">0</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">数据总量</span>
+          <span class="metric-value" id="val-size">0 B</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">当前速率</span>
+          <span class="metric-value" id="val-speed">0 B/s</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">预计剩余</span>
+          <span class="metric-value" id="val-eta">--:--</span>
+        </div>
+      </div>
+
+      <!-- Settings Panel Card -->
+      <div class="settings-card">
+        <div class="card-title">生成参数设置</div>
+
+        <div class="setting-row">
+          <label for="select-theme">外观主题</label>
+          <select id="select-theme" class="custom-select">
+            <option value="dark">暗黑模式</option>
+            <option value="light">明亮模式</option>
+          </select>
+        </div>
+
+        <div class="setting-row">
+          <label for="select-threads">并发线程</label>
+          <select id="select-threads" class="custom-select">
+            <option value="1">1 线程</option>
+            <option value="2" selected>2 线程</option>
+            <option value="4">4 线程</option>
+            <option value="8">8 线程</option>
+          </select>
+        </div>
+
+        <div class="setting-row toggle-row">
+          <span>大写 Hash (HEX)</span>
+          <label class="switch">
+            <input type="checkbox" id="chk-upper">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row toggle-row">
+          <span>复刻 v1.5 Bug 模式</span>
+          <label class="switch">
+            <input type="checkbox" id="chk-buggy">
+            <span class="slider amber"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Primary Action Buttons -->
+      <div class="action-stack">
+        <button id="btn-start" class="btn btn-primary">▶ 开始生成链接</button>
+        <button id="btn-stop" class="btn btn-secondary" disabled>⏹ 停止任务</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- Workspace Top Bar -->
+      <header class="workspace-header">
+        <h2 class="workspace-title">任务列表</h2>
+        <div class="header-actions">
+          <button id="btn-add-files" class="btn btn-accent">+ 添加文件</button>
+          <button id="btn-add-folder" class="btn btn-neutral">+ 添加文件夹</button>
+          <button id="btn-clear" class="btn btn-danger-ghost">清空</button>
+        </div>
+      </header>
+
+      <!-- Queue Card -->
+      <section class="card queue-card">
+        <div class="queue-toolbar">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="input-search" placeholder="搜索文件名或路径...">
+          </div>
+          <div class="filter-segmented" id="segmented-status">
+            <button class="seg-btn active" data-status="ALL">全部</button>
+            <button class="seg-btn" data-status="waiting">等待</button>
+            <button class="seg-btn" data-status="done">完成</button>
+            <button class="seg-btn" data-status="error">错误</button>
+          </div>
+        </div>
+
+        <!-- Scrollable Queue List -->
+        <div class="queue-scroll-container" id="queue-container">
+          <div class="empty-hint" id="empty-hint">
+            <div class="empty-icon">📂</div>
+            <div class="empty-text">队列中尚无文件</div>
+            <div class="empty-sub">拖拽文件/文件夹至左侧区域，或点击右上角按钮添加</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Progress Meter -->
+      <section class="progress-section">
+        <div class="progress-info">
+          <span class="current-task" id="txt-task">就绪</span>
+          <span class="progress-pct" id="txt-pct">0%</span>
+        </div>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="bar-fill" style="width: 0%;"></div>
+        </div>
+      </section>
+
+      <!-- Results Panel -->
+      <section class="card results-card">
+        <div class="results-header">
+          <span class="card-title">生成结果</span>
+          <div class="results-actions">
+            <span class="fmt-label">格式:</span>
+            <select id="select-format" class="custom-select small">
+              <option value="ed2k">Standard ED2K</option>
+              <option value="html">HTML (&lt;a href&gt;)</option>
+              <option value="markdown">Markdown ([title])</option>
+              <option value="bbcode">BBCode ([url])</option>
+              <option value="csv">CSV 明细</option>
+            </select>
+            <button id="btn-save" class="btn btn-neutral small" disabled>保存文件</button>
+            <button id="btn-copy" class="btn btn-accent small" disabled>复制全部链接</button>
+          </div>
+        </div>
+
+        <textarea id="txt-result" readonly placeholder="生成的 ED2K 链接将集中显示在此区域..."></textarea>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast" class="toast"></div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

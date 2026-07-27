@@ -1,0 +1,24 @@
+{
+  "name": "ed2k-linkcreator-pro",
+  "version": "2.0.0",
+  "description": "High-performance, beautiful Electron desktop app for ED2K link generation",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "test": "node --test"
+  },
+  "keywords": [
+    "ed2k",
+    "emule",
+    "amule",
+    "hash",
+    "md4",
+    "electron"
+  ],
+  "author": "Antigravity",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.4.11"
+  }
+}
